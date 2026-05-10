@@ -3,6 +3,9 @@ import requests
 import json
 from playwright.sync_api import sync_playwright
 from playwright_stealth import Stealth
+from db import make_hash, is_new_job, save_job, init_db
+from notifier import notify
+from config import KEYWORDS
 
 def get_naukri_headers():
     print("\n[Browser] Opening naukri.com to capture headers...")
@@ -79,6 +82,7 @@ def get_naukri_headers():
         return captured_headers
 
 def run_app():
+    init_db()
     api_url = "https://www.naukri.com/jobapi/v3/search"
     params = {
         "noOfResults": "20",
@@ -117,8 +121,44 @@ def run_app():
                 print(f"Status: {response.status_code}")
                 try:
                     data = response.json()
-                    job_count = len(data.get("jobDetails", []))
-                    print(f"      -> Found {job_count} jobs.")
+                    jobs = data.get("jobDetails", [])
+                    print(f"      -> Found {len(jobs)} jobs.")
+                    new_jobs_found = 0
+                    for job in jobs:
+                        try:
+                            title = job.get("jobTitle", "Unknown Title")
+                            company = job.get("companyName", "Unknown Company")
+                            location = job.get("jobLocation", ["India"])[0] if job.get("jobLocation") else "India"
+                            job_id = job.get("jobId", "")
+                            job_url = f"https://www.naukri.com/job-listings-{job_id}" if job_id else api_url
+                            
+                            title_lower = title.lower()
+                            print(f"      -> [New Job] {title} @ {company}")
+
+                            if KEYWORDS and not any(kw in title_lower for kw in KEYWORDS):
+                                # print(f"      -> Skipped (keywords not in title): {title}")
+                                continue
+
+                            job_hash = make_hash(title, company, job_url)
+                            if is_new_job(job_hash):
+                                new_jobs_found += 1
+                                job_data = {
+                                    "title": title,
+                                    "company": company,
+                                    "location": location,
+                                    "url": job_url,
+                                    "source": "naukri",
+                                    "hash": job_hash
+                                }
+                                print(f"      -> [New Job] {title} @ {company}")
+                                notify(job_data)
+                                save_job(job_data)
+                        except Exception as inner_e:
+                            print(f"      -> Error processing job: {inner_e}")
+                            
+                    if new_jobs_found == 0:
+                        print("      -> 0 new jobs (all 20 were already in the database).")
+
                 except Exception as parse_err:
                     print(f"      -> Error parsing JSON: {parse_err}")
             elif response.status_code in [403, 401]:

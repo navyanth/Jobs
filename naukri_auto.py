@@ -85,15 +85,19 @@ def run_app():
     init_db()
     api_url = "https://www.naukri.com/jobapi/v3/search"
     params = {
-        "noOfResults": "20",
+        "noOfResults": "50",
         "urlType": "search_by_key_loc",
         "searchType": "adv",
         "location": "india",
-        "keyword": "java",
+        "keyword": "java developer, java development, core java development, java programming, java coding, core java programming, j2ee development, j2ee, j2se, j2me, jee, jse, java standard edition, java, jsf, jdbc, hibernate, jpa, spring, spring boot, spring mvc, spring microservices, microservices, java fresher, java trainer",
+        "sort": "f",
         "pageNo": "1",
         "experience": "0",
-        "seoKey": "java-jobs-in-india",
-        "src": "directSearch",
+        "k": "java developer, java development, core java development, java programming, java coding, core java programming, j2ee development, j2ee, j2se, j2me, jee, jse, java standard edition, java, jsf, jdbc, hibernate, jpa, spring, spring boot, spring mvc, spring microservices, microservices, java fresher, java trainer",
+        "l": "india",
+        "nignbevent_src": "jobsearchDeskGNB",
+        "seoKey": "java-developer-java-development-core-java-development-java-programming-java-coding-core-java-programming-j2ee-development-j2ee-j2se-j2me-jee-jse-java-standard-edition-java-jsf-jdbc-hibernate-jpa-spring-boot-spring-mvc-spring-microservices-java-fresher-java-trainer-jobs-in-india",
+        "src": "sortby",
         "latLong": ""
     }
     
@@ -126,7 +130,7 @@ def run_app():
                     new_jobs_found = 0
                     for job in jobs:
                         try:
-                            title = job.get("jobTitle", "Unknown Title")
+                            title = job.get("title", job.get("jobTitle", "Unknown Title"))
                             company = job.get("companyName", "Unknown Company")
                             location = job.get("jobLocation", ["India"])[0] if job.get("jobLocation") else "India"
                             job_id = job.get("jobId", "")

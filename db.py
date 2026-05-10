@@ -41,7 +41,7 @@ def is_new_job(job_hash: str) -> bool:
         "SELECT 1 FROM seen_jobs WHERE job_hash = ?", (job_hash,)
     ).fetchone()
     conn.close()
-    return True
+    return row is None
 
 
 def save_job(job: dict):

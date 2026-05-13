@@ -1,9 +1,7 @@
 import os
 
 # ── Job Search Filters ─────────────────────────────────────────────────────────
-KEYWORDS = ["java", "full stack", "fullstack", "backend", "fresher"]
 LOCATION = "India"
-EXPERIENCE_TAGS = ["fresher", "0-1 years", "0-2 years", "entry level"]
 
 # ── Scraper Settings ───────────────────────────────────────────────────────────
 POLL_INTERVAL_MINUTES = 1          # How often to check for new jobs

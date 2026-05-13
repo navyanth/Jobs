@@ -1,11 +1,9 @@
 import time
 import requests
-import json
 from playwright.sync_api import sync_playwright
 from playwright_stealth import Stealth
 from db import make_hash, is_new_job, save_job, init_db
 from notifier import notify
-from config import KEYWORDS
 
 def get_naukri_headers():
     print("\n[Browser] Opening naukri.com to capture headers...")
@@ -89,11 +87,11 @@ def run_app():
         "urlType": "search_by_key_loc",
         "searchType": "adv",
         "location": "india",
-        "keyword": "java developer, java development, core java development, java programming, java coding, core java programming, j2ee development, j2ee, j2se, j2me, jee, jse, java standard edition, java, jsf, jdbc, hibernate, jpa, spring, spring boot, spring mvc, spring microservices, microservices, java fresher, java trainer",
+        "keyword": "react, java developer, java development, core java development, java programming, java coding, core java programming, j2ee development, j2ee, j2se, j2me, jee, jse, java standard edition, java, jsf, jdbc, hibernate, jpa, spring, spring boot, spring mvc, spring microservices, microservices, java fresher, java trainer",
         "sort": "f",
         "pageNo": "1",
         "experience": "0",
-        "k": "java developer, java development, core java development, java programming, java coding, core java programming, j2ee development, j2ee, j2se, j2me, jee, jse, java standard edition, java, jsf, jdbc, hibernate, jpa, spring, spring boot, spring mvc, spring microservices, microservices, java fresher, java trainer",
+        "k": "react, java developer, java development, core java development, java programming, java coding, core java programming, j2ee development, j2ee, j2se, j2me, jee, jse, java standard edition, java, jsf, jdbc, hibernate, jpa, spring, spring boot, spring mvc, spring microservices, microservices, java fresher, java trainer",
         "l": "india",
         "nignbevent_src": "jobsearchDeskGNB",
         "seoKey": "java-developer-java-development-core-java-development-java-programming-java-coding-core-java-programming-j2ee-development-j2ee-j2se-j2me-jee-jse-java-standard-edition-java-jsf-jdbc-hibernate-jpa-spring-boot-spring-mvc-spring-microservices-java-fresher-java-trainer-jobs-in-india",
@@ -138,10 +136,6 @@ def run_app():
                             
                             title_lower = title.lower()
                             print(f"      -> [New Job] {title} @ {company}")
-
-                            if KEYWORDS and not any(kw in title_lower for kw in KEYWORDS):
-                                # print(f"      -> Skipped (keywords not in title): {title}")
-                                continue
 
                             job_hash = make_hash(title, company, job_url)
                             if is_new_job(job_hash):

@@ -155,10 +155,11 @@ $env:TELEGRAM_CHAT_ID="996347385"
 $env:EMAIL_ENABLED="true"
 $env:EMAIL_SENDER="oneplusdashsale7@gmail.com"
 $env:EMAIL_PASSWORD="vgtf pwvg bddd fcoz"
-$env:EMAIL_RECIPIENT="navyanthbalu@email.com"
+$env:EMAIL_RECIPIENT="navyanthbalu@gmail.com"
 $env:SMTP_SERVER="smtp.gmail.com"
 $env:SMTP_PORT="587"
 
 python main.py
 # Visit http://localhost:5000/trigger to test
 ```
+pyt
